@@ -2,6 +2,10 @@
 inductive Path {α : Sort u} : α → α → Type where
   | refl (a : α) : Path a a
 
+-- Axiom K
+def K {α : Sort u} (x : α) (P : Path x x → Type) : P (Path.refl x) → (h : Path x x) → P h
+  | p , Path.refl _ => p
+
 -- Uniqueness of Identity proofs for `Path`.
 def uip : (p q : Path a b) → Path p q
   | Path.refl _, Path.refl _ => Path.refl _
