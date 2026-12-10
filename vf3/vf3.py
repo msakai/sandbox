@@ -148,8 +148,8 @@ class _Level[NodeLabel: Hashable, EdgeLabel: Hashable]:
     """レベル k (= 状態の対応数が k) で追加される u_n = N_G1[k] に関する前計算情報。"""
 
     cls: _Cls
-    core_in: list[tuple[int, Hashable]]
-    core_out: list[tuple[int, Hashable]]
+    core_in: list[tuple[int, EdgeLabel | None]]
+    core_out: list[tuple[int, EdgeLabel | None]]
     in_deg: int
     la1_in: dict[_Cls, int]
     la1_out: dict[_Cls, int]
@@ -158,7 +158,7 @@ class _Level[NodeLabel: Hashable, EdgeLabel: Hashable]:
     out_deg: int
     parent: int | None
     parent_is_pred: bool
-    self_loop: tuple[int, Hashable]
+    self_loop: tuple[bool, EdgeLabel | None]
     u: int
 
 
